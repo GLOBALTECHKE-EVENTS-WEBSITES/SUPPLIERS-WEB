@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JENGA Electrical - House Installations</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#EEF1FF;color:#1A1A2E}
+button{cursor:pointer;border:none}
+header{background:#0A1A5E;position:sticky;top:0;z-index:100}
+.topbar{background:linear-gradient(90deg,#0A1A5E,#1E3BD6,#7B2FF7,#A855F7);color:#fff;padding:7px 20px;font-size:13px;text-align:center}
+nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900;color:#fff}.logo span{color:#6AA8FF}
+.search{flex:1;max-width:360px;display:flex;background:#fff;border-radius:30px;overflow:hidden}
+.search input{flex:1;padding:11px 15px;border:none;outline:none}
+.search button{background:linear-gradient(90deg,#1E3BD6,#7B2FF7);color:#fff;padding:0 18px;font-weight:700}
+.nav-links a{color:#fff;font-weight:700;margin:0 7px;font-size:14px}
+.cart-btn{background:linear-gradient(135deg,#1E3BD6,#7B2FF7);color:#fff;padding:10px 18px;border-radius:30px;font-weight:700}
+.admin-btn{background:#fff;color:#1E3BD6;padding:9px 16px;border-radius:30px;font-weight:700}
+.lang-btn{background:#fff;color:#0A1A5E;padding:8px 14px;border-radius:20px;font-weight:800;font-size:13px}
+.hero{max-width:1200px;margin:20px auto;background:linear-gradient(135deg,#0A1A5E,#1E3BD6 45%,#7B2FF7 80%,#A855F7);border-radius:25px;padding:35px 30px;color:#fff;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero h1{font-size:36px;line-height:1.1}.hero h1 span{color:#6AA8FF}
+.btn-white{background:#fff;color:#0A1A5E;padding:13px 22px;border-radius:30px;font-weight:800;height:48px}
+.btn-purple{background:linear-gradient(90deg,#7B2FF7,#A855F7);color:#fff;padding:13px 22px;border-radius:30px;font-weight:800;margin-left:8px;height:48px}
+.hero-box{background:#fff;color:#222;border-radius:20px;padding:14px;width:300px;text-align:center}
+.hero-box img{width:100%;height:130px;object-fit:cover;border-radius:12px}
+.section{max-width:1200px;margin:28px auto;padding:0 20px}.section h2{font-size:23px;margin-bottom:14px;color:#0A1A5E}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{padding:20px;border-radius:20px;text-align:center;font-weight:800;color:#fff;cursor:pointer;min-height:90px;display:flex;flex-direction:column;justify-content:center}
+.c1{background:linear-gradient(135deg,#0A1A5E,#1E3BD6)}.c2{background:linear-gradient(135deg,#1E3BD6,#2B4BFF)}.c3{background:linear-gradient(135deg,#7B2FF7,#A855F7)}.c4{background:linear-gradient(135deg,#0A1A5E,#7B2FF7)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 25px rgba(10,26,94,.1);display:flex;flex-direction:column;height:100%}
+.card-img{height:190px;overflow:hidden;position:relative;flex-shrink:0}.card-img img{width:100%;height:100%;object-fit:cover}
+.discount-badge{position:absolute;top:10px;left:10px;background:#ff3b30;color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.card-body{padding:14px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:15px;min-height:42px;line-height:1.3}
+.card-body p{font-size:13px;color:#777;margin:4px 0}.desc{font-size:12px;color:#555;min-height:36px}
+.price{font-size:18px;font-weight:900;color:#1E3BD6}.old{text-decoration:line-through;color:#999;font-size:13px}
+.size-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.size-btn{background:#EEF1FF;border:1px solid #1E3BD6;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.size-btn.active{background:#1E3BD6;color:#fff}
+.add{width:100%;margin-top:auto;background:linear-gradient(90deg,#0A1A5E,#1E3BD6,#7B2FF7);color:#fff;padding:11px;border-radius:30px;font-weight:800;height:42px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;outline:none}
+.checkout-btn{width:100%;background:linear-gradient(90deg,#1E3BD6,#7B2FF7,#A855F7);color:#fff;padding:14px;border-radius:30px;font-weight:800;font-size:16px;margin-top:10px;height:50px}
+.pay-box{background:#fff;border-radius:20px;padding:18px;display:flex;gap:14px;flex-wrap:wrap}
+.pay-box div{flex:1;min-width:160px;text-align:center;background:#F8F9FF;padding:14px;border-radius:14px;border:2px solid #EEF1FF}
+.service-box{background:linear-gradient(135deg,#DCE4FF,#E9D5FF);border-radius:20px;padding:22px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.service-card{background:#fff;padding:0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.service-card img{width:100%;height:140px;object-fit:cover}
+.service-card .sc-body{padding:14px;display:flex;flex-direction:column;flex:1}
+.service-card button{margin-top:auto;background:#0A1A5E;color:#fff;padding:9px;border-radius:20px;font-weight:700;height:38px}
+.about-box{background:#fff;border-radius:20px;padding:22px;line-height:1.7}
+.delivery{background:#fff;border-radius:20px;padding:18px;display:flex;gap:12px;flex-wrap:wrap}
+.delivery div{flex:1;min-width:170px;text-align:center;background:#F8F9FF;padding:12px;border-radius:14px}
+footer{background:linear-gradient(90deg,#0A1A5E,#1E3BD6,#7B2FF7);color:#fff;text-align:center;padding:25px;margin-top:30px}
+.cart-drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100%;background:#fff;z-index:999;box-shadow:-10px 0 30px rgba(0,0,0,.2);transition:.35s;display:flex;flex-direction:column}
+.cart-drawer.open{right:0}
+.cart-head{background:linear-gradient(90deg,#0A1A5E,#7B2FF7);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.cart-body{flex:1;overflow:auto;padding:16px}
+.cart-item{display:flex;gap:10px;border-bottom:1px solid #eee;padding:10px 0}
+.cart-item img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.cart-foot{padding:16px;border-top:1px solid #eee}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:998}
+.overlay.show{display:block}
+.wa-float{position:fixed;bottom:20px;right:20px;width:62px;height:62px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;z-index:1000;box-shadow:0 10px 25px rgba(37,211,102,.5);text-decoration:none}
+.admin-wrap{max-width:1200px;margin:20px auto;padding:0 20px;display:none}
+.admin-layout{display:flex;gap:18px}
+.sidebar{background:#0A1A5E;width:250px;border-radius:20px;padding:18px;height:fit-content;color:#fff}
+.sidebar a{display:block;padding:11px;border-radius:12px;margin-bottom:6px;font-weight:600;color:#fff;cursor:pointer}
+.sidebar a.active{background:linear-gradient(90deg,#1E3BD6,#7B2FF7)}
+.admin-main{flex:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.stat{background:#fff;padding:16px;border-radius:16px;border-top:5px solid #1E3BD6}
+table{width:100%;background:#fff;border-radius:16px;overflow:hidden;border-collapse:collapse;font-size:13px}
+th,td{padding:11px;text-align:left;border-bottom:1px solid #eee}th{background:#EEF1FF}
+.badge{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;color:#fff}.pend{background:#A855F7}.conf{background:#1E3BD6}.deliv{background:#0A1A5E}
+.small-btn{padding:7px 10px;border-radius:20px;font-weight:700;font-size:12px;height:32px}
+.edit{background:#1E3BD6;color:#fff}.del{background:#ff3b30;color:#fff}.wa{background:#25D366;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1001;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:20px;padding:20px;width:540px;max-width:100%;max-height:90vh;overflow:auto}
+.input-wrap{position:relative}
+.input-wrap span{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px}
+@media(max-width:800px){.cats,.grid,.service-grid,.stats{grid-template-columns:repeat(2,1fr)}.admin-layout{flex-direction:column}.sidebar{width:100%}}
+</style>
+</head>
+<body>
+
+<div class="topbar" data-en="Licensed Electrician | House Wiring & Installations | Phone 0700 000 000 | M-Pesa Accepted" data-sw="Fundi Umeme Mwenye Leseni | Wiring ya Nyumba | Simu 0700 000 000 | M-Pesa Inakubalika">Licensed Electrician | House Wiring & Installations | Phone 0700 000 000 | M-Pesa Accepted</div>
+
+<header><nav>
+<div class="logo"><span>JEN</span>GA <small style="font-size:11px;color:#B9C4FF">ELECTRICAL</small></div>
+<div class="search"><input id="searchInput" placeholder="Search wires, sockets, bulbs..." onkeyup="filterProducts()"><button onclick="filterProducts()">Search</button></div>
+<div class="nav-links"><a href="#" onclick="showPage('home')" data-en="Home" data-sw="Nyumbani">Home</a><a href="#" onclick="showPage('about')" data-en="About" data-sw="Kuhusu">About</a><a href="#" onclick="showPage('services')" data-en="Services" data-sw="Huduma">Services</a><a href="#" onclick="showPage('contact')" data-en="Contact Us" data-sw="Wasiliana">Contact Us</a></div>
+<button class="lang-btn" onclick="toggleLang()">EN / SW</button>
+<button class="admin-btn" onclick="openLogin()">Admin Login</button>
+<button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</nav></header>
+
+<div id="page-home">
+<div class="hero"><div>
+<h1 data-en="Power Your Home. Safe & Beautifully." data-sw="Washa Nyumba Yako. Salama & Nzuri.">Power Your Home.<br><span>Safe & Beautifully.</span></h1>
+<p data-en="Complete House Electrical Installations — Wiring, Lighting, Sockets, Breakers & More." data-sw="Ufungaji Kamili wa Umeme wa Nyumba — Wiring, Taa, Sockets, Breakers na Zaidi.">Complete House Electrical Installations — Wiring, Lighting, Sockets, Breakers & More.</p>
+<button class="btn-white" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})" data-en="Shop Electricals ↓" data-sw="Nunua Vifaa ↓">Shop Electricals ↓</button>
+<button class="btn-purple" onclick="showPage('services')" data-en="Book Installation ⚡" data-sw="Weka Installation ⚡">Book Installation ⚡</button>
+</div>
+<div class="hero-box"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80"><p>⚡ TODAY OFFER</p><h2 id="heroDiscount">10% OFF</h2><p>Code: <b id="heroCode">JENGA10</b></p><br><button class="add" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">Claim Offer</button></div></div>
+
+<div class="section"><h2>Shop by Category</h2><div class="cats">
+<div class="cat c1" onclick="filterCat('Wiring')">🔌 WIRING<small>Cables, Conduits</small></div>
+<div class="cat c2" onclick="filterCat('Lighting')">💡 LIGHTING<small>Bulbs, Chandeliers</small></div>
+<div class="cat c3" onclick="filterCat('Sockets')">🔘 SOCKETS & SWITCHES<small>Sockets, Dimmers</small></div>
+<div class="cat c4" onclick="filterCat('Safety')">🛡️ SAFETY & POWER<small>Breakers, DB Boards</small></div>
+</div></div>
+
+<div class="section" id="shopSection"><h2>Electrical Products for Your House</h2><div class="grid" id="productGrid"></div></div>
+
+<div class="section"><h2>Payment Methods - We Accept</h2><div class="pay-box" id="payMethodsBox"></div></div>
+<div class="section"><h2>Pick-Up Points & Delivery Prices</h2><div class="delivery" id="pickPointsBox"></div></div>
+</div>
+
+<div id="page-services" style="display:none"><div class="section"><div class="service-box">
+<h2>Our Services</h2><p>Choose a service, fill the form, our electrician will call you.</p>
+<div class="service-grid" id="serviceGrid"></div>
+<h3 style="margin-top:20px">Book Service</h3>
+<input id="serviceName" placeholder="Your Name"><input id="servicePhone" placeholder="Phone">
+<select id="serviceType"></select><textarea id="serviceDesc" placeholder="Describe your house - e.g 3 Bedroom, 2 floors, in Meru Town..."></textarea>
+<button class="checkout-btn" onclick="bookService()">Request Service Visit →</button><p id="serviceMsg" style="color:green;font-weight:700"></p>
+</div></div></div>
+
+<div id="page-about" style="display:none"><div class="section"><div class="about-box">
+<h2>About JENGA Electrical</h2>
+<p><b>JENGA Electrical</b> is a licensed electrician company in Meru, Kenya. We handle everything electrical after a house is built.</p>
+<p style="margin-top:10px">Since 2020, we have wired over 600 houses in Meru, Nkubu, Maua, Timau and Nanyuki. We sell genuine electrical materials and do installation, maintenance and repair.</p>
+<p style="margin-top:10px"><b>Vision:</b> Every house in Kenya with safe and beautiful power.<br><b>Mission:</b> Quality materials, fair price, licensed electrician, clean work.</p>
+<p><b>Why Us?</b> ✅ Licensed Electrician ✅ 6 Months Warranty ✅ Same-Day Delivery Meru ✅ M-Pesa Accepted ✅ Free Site Visit</p>
+<button class="checkout-btn" onclick="showPage('contact')">Contact Us →</button>
+</div></div></div>
+
+<div id="page-contact" style="display:none"><div class="section"><div class="about-box">
+<h2>Contact Us</h2><p><b>Phone / WhatsApp:</b> 0700 000 000<br><b>Email:</b> jenga.electrical@gmail.com<br><b>Location:</b> Meru Town, Opposite Gakoromone Market<br><b>Hours:</b> Mon - Sat: 8am - 6pm, Sun: 10am - 2pm</p>
+<h3 style="margin-top:15px">Send Message</h3><input id="contactName" placeholder="Your Name"><input id="contactPhone" placeholder="Phone"><textarea id="contactMsg" placeholder="Your message..."></textarea>
+<button class="checkout-btn" onclick="sendContact()">Send Message →</button><p id="contactMsgOut" style="color:green;font-weight:700"></p>
+</div></div></div>
+
+<!-- ADMIN -->
+<div class="admin-wrap" id="adminView">
+<h2>Admin Dashboard - JENGA Electrical <button class="small-btn del" style="float:right" onclick="logoutAdmin()">Logout</button></h2>
+<div class="admin-layout"><div class="sidebar">
+<a class="active" onclick="adminTab('dash',this)">📊 Dashboard</a><a onclick="adminTab('products',this)">🛍️ Products</a><a onclick="adminTab('orders',this)">📦 Orders & Receipts</a><a onclick="adminTab('services',this)">⚡ Services Bookings</a><a onclick="adminTab('reports',this)">📈 Reports</a><a onclick="adminTab('settings',this)">⚙️ Settings (Prices, Pick Points, Discounts, Payments, Account)</a><br>
+<button class="add" onclick="showPage('home');document.getElementById('adminView').style.display='none'">← Back to Shop</button>
+</div>
+<div class="admin-main">
+<div id="tab-dash"><div class="stats"><div class="stat"><p>Total Sales</p><h3 id="statSales">KES 0</h3></div><div class="stat"><p>Total Expenses</p><h3 id="statExp">KES 0</h3></div><div class="stat"><p>Net Profit</p><h3 id="statProfit" style="color:green">KES 0</h3></div><div class="stat"><p>Orders</p><h3 id="statOrders">0</h3></div></div>
+<h3>Recent Orders</h3><table><thead><tr><th>Client</th><th>Product</th><th>Selling</th><th>Profit</th><th>Receipt</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+<div id="tab-products" style="display:none"><button class="checkout-btn" onclick="openProductModal()">+ Add New Product</button><table style="margin-top:10px"><thead><tr><th>Photo</th><th>Name / Desc</th><th>Buying</th><th>Selling</th><th>Discount</th><th>Action</th></tr></thead><tbody id="adminProductTable"></tbody></table></div>
+<div id="tab-orders" style="display:none"><table><thead><tr><th>Client</th><th>Phone</th><th>Items</th><th>Total</th><th>Pick Point</th><th>Receipt</th></tr></thead><tbody id="ordersTable2"></tbody></table></div>
+<div id="tab-services" style="display:none"><button class="checkout-btn" onclick="openServiceModal()">+ Add New Service</button><table style="margin-top:10px"><thead><tr><th>Photo</th><th>Service</th><th>Price</th><th>Discount</th><th>Action</th></tr></thead><tbody id="adminServiceTable"></tbody></table><h3 style="margin-top:15px">Bookings</h3><table><thead><tr><th>Name</th><th>Phone</th><th>Service</th><th>Details</th><th>Receipt</th></tr></thead><tbody id="serviceTable"></tbody></table></div>
+<div id="tab-reports" style="display:none"><div style="background:#fff;padding:16px;border-radius:16px"><p><b>Weekly:</b> <span id="repWeekly"></span></p><p><b>Monthly:</b> <span id="repMonthly"></span></p><p><b>Expenses:</b> <span id="repExp"></span></p><p><b>Net Profit:</b> <span id="repProfit" style="color:green;font-weight:800"></span></p><p style="margin-top:10px">Add Expense:</p><input id="expDesc" placeholder="e.g Transport / Cable purchase"><input id="expAmt" type="number" placeholder="Amount KES"><button class="small-btn edit" onclick="addExpense()">+ Add Expense</button><div id="expList"></div></div></div>
+<div id="tab-settings" style="display:none"><div style="background:#fff;padding:16px;border-radius:16px">
+<h3>Global Discount</h3>Discount % <input id="setDiscount" type="number" value="10"> Code <input id="setCode" value="JENGA10"><button class="small-btn edit" onclick="saveSettings()">Save Discount</button>
+<h3 style="margin-top:14px">Payment Methods (Admin can Edit)</h3><div id="settingsPayments"></div><input id="newPayName" placeholder="New Payment Name e.g Airtel Money"><input id="newPayDetail" placeholder="Details e.g Till 123456"><button class="small-btn edit" onclick="addPaymentMethod()">+ Add Payment Method</button>
+<h3 style="margin-top:14px">Pick Points - Add New</h3><div id="settingsPick"></div><input id="newPickName" placeholder="New Pick Point e.g Chuka"><input id="newPickPrice" type="number" placeholder="Price KES"><input id="newPickNote" placeholder="Note e.g 2 Days"><button class="small-btn edit" onclick="addPickPoint()">+ Add Pick Point</button><br><br><button class="small-btn edit" onclick="saveSettings()">Save All Settings</button>
+<h3 style="margin-top:20px">Admin Account - Change Username & Password</h3>
+Current Username: <b id="currentUserLabel">admin</b><br>
+New Username <input id="newUsername" placeholder="New Username"><br>
+New Password <div class="input-wrap"><input id="newPassword" type="password" placeholder="New Password"><span onclick="togglePass('newPassword',this)">👁️</span></div>
+Confirm Password <div class="input-wrap"><input id="confirmPassword" type="password" placeholder="Confirm Password"><span onclick="togglePass('confirmPassword',this)">👁️</span></div>
+<button class="small-btn edit" onclick="changeAdminAccount()">Update Username & Password</button>
+</div></div>
+</div></div></div>
+
+<footer>JENGA ELECTRICAL | Licensed Electrician | Meru, Kenya | 0700 000 000 | <a href="#" onclick="showPage('contact')" style="color:#fff;text-decoration:underline">Contact Us</a> | © 2026</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+<div class="cart-head"><b>🛒 Your Cart</b><button onclick="closeCart()" style="background:#fff;padding:6px 12px;border-radius:20px;font-weight:800">✕ Close</button></div>
+<div class="cart-body"><div id="cartItems">Cart is empty.</div></div>
+<div class="cart-foot"><p>Total: <b id="cartTotal">KES 0</b></p><select id="deliveryPoint" onchange="updateDeliveryFee()"></select><select id="payMethod"></select>
+<p>Delivery: <b id="deliveryFee">KES 0</b> | Grand: <b id="grandTotal" style="color:#7B2FF7">KES 0</b></p>
+<input id="custName" placeholder="Your Full Name *"><input id="custPhone" placeholder="Phone e.g 0700000000 *">
+<button class="checkout-btn" onclick="placeOrder()">Place Order →</button><p id="orderMsg" style="color:green;font-weight:700"></p></div></div>
+
+<a class="wa-float" href="https://wa.me/254700000000?text=Hi%20JENGA%20Electrical,%20I%20need%20electrical%20installation" target="_blank">💬</a>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal"><div class="modal-box">
+<h2>Admin Login</h2><p style="font-size:13px;color:#777">Default: admin / admin123</p>
+<label>Username</label><div class="input-wrap"><input id="loginUser" placeholder="Username"><span onclick="togglePass('loginUser',this)">👁️</span></div>
+<label>Password</label><div class="input-wrap"><input id="loginPass" type="password" placeholder="Password"><span onclick="togglePass('loginPass',this)">👁️</span></div>
+<label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="checkbox" id="rememberMe" style="width:auto"> Remember Me</label>
+<button class="checkout-btn" onclick="doLogin()">Login →</button>
+<p style="text-align:center;margin-top:10px"><a href="#" onclick="forgotPassword()">Forgot Password?</a></p>
+<button onclick="closeLogin()" style="width:100%;background:none;padding:10px;font-weight:700">Cancel</button>
+<p id="loginMsg" style="color:red;font-weight:700"></p></div></div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal"><div class="modal-box">
+<h2 id="prodModalTitle">Add Product</h2><input type="hidden" id="prodId">
+<input id="prodName" placeholder="Product Name"><textarea id="prodDesc" placeholder="Description"></textarea>
+<select id="prodCat"><option>Wiring</option><option>Lighting</option><option>Sockets</option><option>Safety</option></select>
+<input id="prodBuying" type="number" placeholder="Buying Price KES"><input id="prodPrice" type="number" placeholder="Selling Price KES">
+<input id="prodDiscount" type="number" placeholder="Discount % for this product e.g 10">
+<input id="prodSizes" placeholder="Sizes e.g 1.5mm,2.5mm,4mm"><input id="prodStock" placeholder="Stock e.g In Stock">
+<p>Upload Photo:</p><input id="prodPhoto" type="file" accept="image/*" onchange="previewPhoto(event)"><img id="prodPreview" style="width:100%;height:160px;object-fit:cover;border-radius:12px;display:none"><input id="prodImgUrl" placeholder="Or paste image URL">
+<button class="checkout-btn" onclick="saveProduct()">Save Product</button><button onclick="closeProductModal()" style="width:100%;background:none;padding:10px;font-weight:700">Cancel</button></div></div>
+
+<!-- SERVICE MODAL -->
+<div class="modal" id="serviceModal"><div class="modal-box">
+<h2>Add / Edit Service</h2><input type="hidden" id="servId">
+<input id="servName" placeholder="Service Name"><textarea id="servDesc" placeholder="Description"></textarea>
+<input id="servPrice" type="number" placeholder="Price KES"><input id="servDiscount" type="number" placeholder="Discount % for this service">
+<input id="servImgUrl" placeholder="Photo URL"><p>Upload Photo:</p><input type="file" accept="image/*" onchange="previewServicePhoto(event)"><img id="servPreview" style="width:100%;height:140px;object-fit:cover;display:none">
+<button class="checkout-btn" onclick="saveService()">Save Service</button><button onclick="closeServiceModal()" style="width:100%;background:none;padding:10px;font-weight:700">Cancel</button></div></div>
+
+<script>
+let currentLang='en';
+function toggleLang(){
+ currentLang = currentLang==='en'?'sw':'en';
+ document.querySelectorAll('[data-en]').forEach(el=>{ el.innerHTML = currentLang==='en'? el.getAttribute('data-en') : el.getAttribute('data-sw'); });
+ alert(currentLang==='en' ? 'Language: English' : 'Lugha: Kiswahili');
+}
+// ADMIN ACCOUNT - stored
+let adminCred = JSON.parse(localStorage.getItem('jenga_admin')||'{"user":"admin","pass":"admin123"}');
+let savedLogin = JSON.parse(localStorage.getItem('jenga_remember')||'null');
+if(savedLogin){ setTimeout(()=>{document.getElementById('loginUser').value=savedLogin.user; document.getElementById('loginPass').value=savedLogin.pass; document.getElementById('rememberMe').checked=true;},500); }
+function togglePass(id,el){ let inp=document.getElementById(id); inp.type = inp.type==='password'?'text':'password'; el.innerText = inp.type==='password'?'👁️':'🙈'; }
+function forgotPassword(){
+ let ans=prompt("Security Question: What town is JENGA based in? (Answer: meru)");
+ if(ans && ans.toLowerCase().trim()==='meru'){ adminCred={user:'admin',pass:'admin123'}; localStorage.setItem('jenga_admin',JSON.stringify(adminCred)); alert("Password reset! Username: admin / Password: admin123"); }
+ else alert("Wrong answer. Try again.");
+}
+function changeAdminAccount(){
+ let nu=document.getElementById('newUsername').value.trim(), np=document.getElementById('newPassword').value, cp=document.getElementById('confirmPassword').value;
+ if(!nu||!np){alert("Enter new username and password");return}
+ if(np!==cp){alert("Passwords do not match!");return}
+ adminCred={user:nu,pass:np}; localStorage.setItem('jenga_admin',JSON.stringify(adminCred));
+ document.getElementById('currentUserLabel').innerText=nu; alert("Admin account updated! New login: "+nu+" / "+np);
+}
+
+let pickPoints=[
+ {name:"Meru Town",price:0,note:"Same Day - Free over 10k"},
+ {name:"Nkubu",price:800,note:"Next Day"},
+ {name:"Maua",price:1200,note:"Next Day"},
+ {name:"Timau / Nanyuki",price:1500,note:"2 Days"},
+];
+let paymentMethods=[
+ {name:"M-Pesa",detail:"Till: 555777",icon:"📱"},
+ {name:"Airtel Money",detail:"Till: 123456",icon:"📱"},
+ {name:"Card",detail:"Visa / Mastercard",icon:"💳"},
+ {name:"Bank Transfer",detail:"Equity Bank Acc: 1234567890",icon:"🏦"},
+ {name:"Cash on Delivery",detail:"Pay when delivered - Meru Town Only",icon:"💵"},
+];
+let servicesList=[
+ {id:1,name:"Transportation of Installations",icon:"🚚",desc:"We deliver materials to your site.",price:1500,discount:0,img:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80"},
+ {id:2,name:"Installations",icon:"⚡",desc:"Full house wiring, sockets, lights.",price:25000,discount:10,img:"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80"},
+ {id:3,name:"Maintenance of Installations",icon:"🔧",desc:"Monthly / yearly check-up.",price:3000,discount:5,img:"https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80"},
+ {id:4,name:"Building Contracts",icon:"🏗️",desc:"Electrical contract for whole house.",price:50000,discount:0,img:"https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&q=80"},
+ {id:5,name:"Repairing Faulty Electrical Equipments",icon:"🛠️",desc:"Fix sockets, breakers, faulty wiring.",price:2000,discount:0,img:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80"},
+ {id:6,name:"Reinstalling Power in Houses",icon:"🔌",desc:"Re-wiring & restoring power.",price:18000,discount:10,img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"},
+];
+let products=[
+ {id:1,name:"Twin & Earth Cable - 100m",cat:"Wiring",buying:2800,price:3450,discount:10,stock:"In Stock",desc:"Pure copper cable for house wiring. Safe & durable.",img:"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80",sizes:["1.5mm","2.5mm","4mm","6mm","10mm"]},
+ {id:2,name:"Single Core Wire - 100m",cat:"Wiring",buying:1900,price:2650,discount:5,stock:"In Stock",desc:"For lighting & sockets. Copper core.",img:"https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80",sizes:["1.5mm","2.5mm","4mm"]},
+ {id:3,name:"PVC Conduit Pipe 20mm",cat:"Wiring",buying:220,price:320,discount:0,stock:"In Stock",desc:"Protects cables inside wall.",img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",sizes:["20mm","25mm","32mm"]},
+ {id:4,name:"LED Bulb 12W - Warm White",cat:"Lighting",buying:220,price:350,discount:0,stock:"In Stock",desc:"Energy saving, bright warm light.",img:"https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=600&q=80",sizes:[]},
+ {id:5,name:"Modern Chandelier - Living Room",cat:"Lighting",buying:6200,price:8500,discount:15,stock:"Only 4 left",desc:"Luxury crystal chandelier.",img:"https://images.unsplash.com/photo-1543198126-a8ad8e47fb22?w=600&q=80",sizes:[]},
+ {id:6,name:"LED Floodlight 50W - Security",cat:"Lighting",buying:1300,price:1850,discount:10,stock:"In Stock",desc:"Bright outdoor security light.",img:"https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&q=80",sizes:["30W","50W","100W"]},
+ {id:7,name:"Double Socket + Switch",cat:"Sockets",buying:450,price:680,discount:0,stock:"In Stock",desc:"White modern socket with switch.",img:"https://images.unsplash.com/photo-1583864697784-a0efc8379f70?w=600&q=80",sizes:[]},
+ {id:8,name:"Dimmer Switch - LED",cat:"Sockets",buying:850,price:1250,discount:5,stock:"In Stock",desc:"Control brightness.",img:"https://images.unsplash.com/photo-1583864697784-a0efc8379f70?w=600&q=80",sizes:[]},
+ {id:9,name:"Consumer Unit / DB Board 12 Way",cat:"Safety",buying:3100,price:4200,discount:10,stock:"In Stock",desc:"Main power distribution board.",img:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80",sizes:["8 Way","12 Way","16 Way"]},
+ {id:10,name:"MCB Breaker 32A",cat:"Safety",buying:500,price:750,discount:0,stock:"In Stock",desc:"Protects against overload.",img:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80",sizes:["16A","20A","32A","63A"]},
+ {id:11,name:"Earthing Rod + Wire Kit",cat:"Safety",buying:1500,price:2100,discount:0,stock:"In Stock",desc:"Complete earthing for safety.",img:"https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80",sizes:[]},
+];
+let cart=[], expenses=[], orders=[], serviceBookings=[], discount=10, discountCode="JENGA10", selectedSize={}, uploadedImg="", uploadedServiceImg="";
+
+function discountedPrice(p){ return Math.round(p.price * (1 - (p.discount||0)/100)); }
+
+function renderPickPoints(){
+ document.getElementById('pickPointsBox').innerHTML=pickPoints.map(p=>`<div><b>${p.name}</b><br>KES ${p.price.toLocaleString()}<br><small>${p.note}</small></div>`).join('');
+ document.getElementById('deliveryPoint').innerHTML=pickPoints.map(p=>`<option value="${p.price}">${p.name} - KES ${p.price.toLocaleString()}</option>`).join('');
+ document.getElementById('settingsPick').innerHTML=pickPoints.map((p,i)=>`${p.name}: <input id="pickPrice${i}" type="number" value="${p.price}">`).join('');
+}
+function renderPayments(){
+ document.getElementById('payMethodsBox').innerHTML=paymentMethods.map(p=>`<div><h3>${p.icon} ${p.name}</h3><p>${p.detail}</p></div>`).join('');
+ document.getElementById('payMethod').innerHTML=paymentMethods.map(p=>`<option>${p.name} - ${p.detail}</option>`).join('');
+ document.getElementById('settingsPayments').innerHTML=paymentMethods.map((p,i)=>`${p.name}: <input id="payDetail${i}" value="${p.detail}"> <button class="small-btn del" onclick="deletePayment(${i})">Delete</button>`).join('<br>');
+}
+function addPaymentMethod(){ let n=document.getElementById('newPayName').value, d=document.getElementById('newPayDetail').value; if(!n)return alert("Enter name"); paymentMethods.push({name:n,detail:d,icon:"💳"}); renderPayments(); }
+function deletePayment(i){ paymentMethods.splice(i,1); renderPayments(); }
+function addPickPoint(){ let n=document.getElementById('newPickName').value, pr=parseInt(document.getElementById('newPickPrice').value||0), note=document.getElementById('newPickNote').value||"2 Days"; if(!n)return alert("Enter pick point name"); pickPoints.push({name:n,price:pr,note}); renderPickPoints(); alert("Pick point added: "+n); }
+
+function renderServices(){
+ document.getElementById('serviceGrid').innerHTML=servicesList.map(s=>{
+  let dp=Math.round(s.price*(1-s.discount/100));
+  return `<div class="service-card"><img src="${s.img}"><div class="sc-body"><h4>${s.name}</h4><p style="font-size:12px;color:#777">${s.desc}</p>${s.discount?`<span style="background:#ff3b30;color:#fff;padding:3px 8px;border-radius:12px;font-size:11px;width:fit-content">-${s.discount}% OFF</span>`:''}<p><b>KES ${dp.toLocaleString()}</b> ${s.discount?`<span style="text-decoration:line-through;color:#999">KES ${s.price.toLocaleString()}</span>`:''}</p><button onclick="bookServiceCard('${s.name}')">Book This →</button></div></div>`
+ }).join('');
+ document.getElementById('serviceType').innerHTML=servicesList.map(s=>`<option>${s.name}</option>`).join('');
+ document.getElementById('adminServiceTable').innerHTML=servicesList.map(s=>`<tr><td><img src="${s.img}" style="width:60px;height:45px;object-fit:cover;border-radius:8px"></td><td><b>${s.name}</b><br><small>${s.desc}</small></td><td>${s.price}</td><td>${s.discount}%</td><td><button class="small-btn edit" onclick="editService(${s.id})">Edit</button> <button class="small-btn del" onclick="deleteService(${s.id})">Delete</button></td></tr>`).join('');
+}
+function renderProducts(list=products){
+ document.getElementById('productGrid').innerHTML=list.map(p=>{
+  let dp=discountedPrice(p);
+  return `<div class="card"><div class="card-img"><img src="${p.img}">${p.discount?`<span class="discount-badge">-${p.discount}% OFF</span>`:''}</div>
+  <div class="card-body"><h3>${p.name}</h3><p>${p.cat} • ${p.stock}</p><p class="desc">${p.desc}</p>
+  ${p.sizes.length?`<div class="size-row">${p.sizes.map(s=>`<button class="size-btn ${selectedSize[p.id]===s?'active':''}" onclick="selectSize(${p.id},'${s}',this)">${s}</button>`).join('')}</div>`:`<div style="height:8px"></div>`}
+  <p><span class="price">KES ${dp.toLocaleString()}</span> ${p.discount?`<span class="old">KES ${p.price.toLocaleString()}</span>`:''}</p>
+  <button class="add" onclick="addToCart(${p.id})">+ Add to Cart</button></div></div>`
+ }).join('');
+}
+function selectSize(id,size,el){selectedSize[id]=size; el.parentNode.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active');}
+function filterCat(c){renderProducts(products.filter(p=>p.cat===c))}
+function filterProducts(){let q=document.getElementById('searchInput').value.toLowerCase();renderProducts(products.filter(p=>p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)))}
+function addToCart(id){ let p=products.find(x=>x.id===id); let size=selectedSize[id]||(p.sizes[0]||"Standard"); cart.push({...p,chosenSize:size,finalPrice:discountedPrice(p)}); updateCart(); openCart(); }
+function updateCart(){
+ document.getElementById('cartCount').innerText=cart.length;
+ document.getElementById('cartItems').innerHTML=cart.length===0?"Cart is empty.":cart.map((c,i)=>`<div class="cart-item"><img src="${c.img}"><div><b>${c.name}</b><br><small>Size: ${c.chosenSize} ${c.discount?`| -${c.discount}%`:''}</small><br>KES ${c.finalPrice.toLocaleString()} <button onclick="removeItem(${i})" style="color:red;background:none;font-weight:700">x Remove</button></div></div>`).join('');
+ let total=cart.reduce((s,c)=>s+c.finalPrice,0); document.getElementById('cartTotal').innerText="KES "+total.toLocaleString(); updateDeliveryFee();
+}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function updateDeliveryFee(){ let fee=parseInt(document.getElementById('deliveryPoint').value||0); let total=cart.reduce((s,c)=>s+c.finalPrice,0); document.getElementById('deliveryFee').innerText="KES "+fee.toLocaleString(); document.getElementById('grandTotal').innerText="KES "+(total+fee).toLocaleString(); }
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function placeOrder(){
+ let name=document.getElementById('custName').value, phone=document.getElementById('custPhone').value;
+ if(!name||!phone){alert("Enter Name and Phone");return}
+ if(cart.length===0){alert("Cart empty");return}
+ let point=document.getElementById('deliveryPoint').options[document.getElementById('deliveryPoint').selectedIndex].text;
+ let total=document.getElementById('grandTotal').innerText;
+ let profit=cart.reduce((s,c)=>s+(c.finalPrice-c.buying),0);
+ let o={name,phone,items:cart.map(c=>c.name+" ("+c.chosenSize+")").join(', '),total,profit,point,rawItems:cart};
+ orders.push(o); renderOrders(); updateReports();
+ document.getElementById('orderMsg').innerText="✅ Order Received! "+name+", we will call "+phone+". "+total;
+ cart=[];updateCart();
+}
+function sendReceiptWhatsApp(index){
+ let o=orders[index]; if(!o)return;
+ let receipt=`*JENGA ELECTRICAL - RECEIPT*%0A----------------%0ACustomer: ${o.name}%0APhone: ${o.phone}%0AItems: ${o.items}%0APick Point: ${o.point}%0ATotal: ${o.total}%0A%0AThank you for shopping with JENGA Electrical!%0A📞 0700 000 000`;
+ let cleanPhone=o.phone.replace(/[^0-9]/g,''); if(cleanPhone.startsWith('0')) cleanPhone='254'+cleanPhone.slice(1);
+ window.open(`https://wa.me/${cleanPhone}?text=${receipt}`,'_blank');
+}
+function sendServiceReceipt(index){
+ let s=serviceBookings[index]; if(!s)return;
+ let receipt=`*JENGA ELECTRICAL - SERVICE RECEIPT*%0A----------------%0ACustomer: ${s.n}%0APhone: ${s.ph}%0AService: ${s.t}%0ADetails: ${s.d}%0A%0AOur electrician will call you to confirm visit.%0A📞 0700 000 000`;
+ let cleanPhone=s.ph.replace(/[^0-9]/g,''); if(cleanPhone.startsWith('0')) cleanPhone='254'+cleanPhone.slice(1);
+ window.open(`https://wa.me/${cleanPhone}?text=${receipt}`,'_blank');
+}
+function bookServiceCard(name){showPage('services');document.getElementById('serviceType').value=name;document.getElementById('serviceType').scrollIntoView({behavior:'smooth'})}
+function bookService(){
+ let n=document.getElementById('serviceName').value, ph=document.getElementById('servicePhone').value, t=document.getElementById('serviceType').value, d=document.getElementById('serviceDesc').value;
+ if(!n||!ph){alert("Enter Name and Phone");return}
+ serviceBookings.push({n,ph,t,d}); renderOrders(); document.getElementById('serviceMsg').innerText="✅ "+t+" booked! Fundi will call "+ph;
+}
+function sendContact(){document.getElementById('contactMsgOut').innerText="✅ Message sent! We will call you soon."}
+function showPage(page){ ['home','services','about','contact'].forEach(p=>document.getElementById('page-'+p).style.display=p===page?'block':'none'); document.getElementById('adminView').style.display='none'; window.scrollTo(0,0); }
+function openLogin(){document.getElementById('loginModal').classList.add('show')}
+function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
+function doLogin(){
+ let u=document.getElementById('loginUser').value, p=document.getElementById('loginPass').value;
+ if(u===adminCred.user && p===adminCred.pass){
+  if(document.getElementById('rememberMe').checked) localStorage.setItem('jenga_remember',JSON.stringify({user:u,pass:p})); else localStorage.removeItem('jenga_remember');
+  closeLogin(); document.getElementById('adminView').style.display='block'; ['home','services','about','contact'].forEach(p=>document.getElementById('page-'+p).style.display='none'); window.scrollTo(0,0); renderAdminProducts(); renderServices(); renderOrders(); updateReports(); document.getElementById('currentUserLabel').innerText=adminCred.user;
+ } else document.getElementById('loginMsg').innerText="Wrong username or password!";
+}
+function logoutAdmin(){document.getElementById('adminView').style.display='none'; showPage('home')}
+function adminTab(tab,el){ document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active')); el.classList.add('active'); ['dash','products','orders','services','reports','settings'].forEach(t=>document.getElementById('tab-'+t).style.display=t===tab?'block':'none'); }
+function renderAdminProducts(){
+ document.getElementById('adminProductTable').innerHTML=products.map(p=>`<tr><td><img src="${p.img}" style="width:60px;height:50px;object-fit:cover;border-radius:8px"></td><td><b>${p.name}</b><br><small>${p.desc}</small></td><td>${p.buying}</td><td>${p.price}</td><td>${p.discount}%</td><td><button class="small-btn edit" onclick="editProduct(${p.id})">Edit</button> <button class="small-btn del" onclick="deleteProduct(${p.id})">Delete</button></td></tr>`).join('');
+}
+function renderOrders(){
+ document.getElementById('ordersTable').innerHTML=orders.map((o,i)=>`<tr><td>${o.name}</td><td>${o.items}</td><td>${o.total}</td><td>KES ${o.profit}</td><td><button class="small-btn wa" onclick="sendReceiptWhatsApp(${i})">📱 Send Receipt via WhatsApp</button> <button class="small-btn edit" onclick="window.print()">🖨️ Print</button></td></tr>`).join('')||'<tr><td colspan=5>No orders yet</td></tr>';
+ document.getElementById('ordersTable2').innerHTML=orders.map((o,i)=>`<tr><td>${o.name}</td><td>${o.phone}</td><td>${o.items}</td><td>${o.total}</td><td>${o.point}</td><td><button class="small-btn wa" onclick="sendReceiptWhatsApp(${i})">📱 WhatsApp Receipt</button></td></tr>`).join('')||'<tr><td colspan=6>No orders</td></tr>';
+ document.getElementById('serviceTable').innerHTML=serviceBookings.map((s,i)=>`<tr><td>${s.n}</td><td>${s.ph}</td><td>${s.t}</td><td>${s.d}</td><td><button class="small-btn wa" onclick="sendServiceReceipt(${i})">📱 WhatsApp Receipt</button></td></tr>`).join('')||'<tr><td colspan=5>No bookings</td></tr>';
+}
+function openProductModal(id=null){
+ document.getElementById('productModal').classList.add('show'); document.getElementById('prodModalTitle').innerText=id?'Edit Product':'Add Product';
+ if(id){let p=products.find(x=>x.id===id); document.getElementById('prodId').value=p.id; document.getElementById('prodName').value=p.name; document.getElementById('prodDesc').value=p.desc; document.getElementById('prodCat').value=p.cat; document.getElementById('prodBuying').value=p.buying; document.getElementById('prodPrice').value=p.price; document.getElementById('prodDiscount').value=p.discount||0; document.getElementById('prodSizes').value=p.sizes.join(','); document.getElementById('prodStock').value=p.stock; document.getElementById('prodImgUrl').value=p.img; uploadedImg=p.img;}
+ else {document.getElementById('prodId').value=""; document.querySelectorAll('#productModal input, #productModal textarea').forEach(i=>i.value=""); uploadedImg="";}
+}
+function closeProductModal(){document.getElementById('productModal').classList.remove('show')}
+function previewPhoto(e){let r=new FileReader(); r.onload=()=>{uploadedImg=r.result; document.getElementById('prodPreview').src=r.result; document.getElementById('prodPreview').style.display='block'}; r.readAsDataURL(e.target.files[0])}
+function saveProduct(){
+ let id=document.getElementById('prodId').value;
+ let data={name:document.getElementById('prodName').value,desc:document.getElementById('prodDesc').value,cat:document.getElementById('prodCat').value,buying:parseInt(document.getElementById('prodBuying').value||0),price:parseInt(document.getElementById('prodPrice').value||0),discount:parseInt(document.getElementById('prodDiscount').value||0),sizes:document.getElementById('prodSizes').value.split(',').map(s=>s.trim()).filter(s=>s),stock:document.getElementById('prodStock').value||"In Stock",img:uploadedImg||document.getElementById('prodImgUrl').value||"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80"};
+ if(!data.name){alert("Enter name");return}
+ if(id){let i=products.findIndex(p=>p.id==id); products[i]={...products[i],...data};}
+ else products.push({id:Date.now(),...data});
+ closeProductModal(); renderProducts(); renderAdminProducts();
+}
+function editProduct(id){openProductModal(id)}
+function deleteProduct(id){if(confirm("Delete this product?")){products=products.filter(p=>p.id!==id); renderProducts(); renderAdminProducts();}}
+function openServiceModal(id=null){ document.getElementById('serviceModal').classList.add('show');
+ if(id){let s=servicesList.find(x=>x.id===id); document.getElementById('servId').value=s.id; document.getElementById('servName').value=s.name; document.getElementById('servDesc').value=s.desc; document.getElementById('servPrice').value=s.price; document.getElementById('servDiscount').value=s.discount||0; document.getElementById('servImgUrl').value=s.img; uploadedServiceImg=s.img;}
+ else {document.getElementById('servId').value=""; document.querySelectorAll('#serviceModal input, #serviceModal textarea').forEach(i=>i.value=""); uploadedServiceImg="";}
+}
+function closeServiceModal(){document.getElementById('serviceModal').classList.remove('show')}
+function previewServicePhoto(e){let r=new FileReader(); r.onload=()=>{uploadedServiceImg=r.result; document.getElementById('servPreview').src=r.result; document.getElementById('servPreview').style.display='block'}; r.readAsDataURL(e.target.files[0])}
+function saveService(){
+ let id=document.getElementById('servId').value;
+ let data={name:document.getElementById('servName').value,desc:document.getElementById('servDesc').value,price:parseInt(document.getElementById('servPrice').value||0),discount:parseInt(document.getElementById('servDiscount').value||0),img:uploadedServiceImg||document.getElementById('servImgUrl').value||"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80",icon:"⚡"};
+ if(!data.name){alert("Enter service name");return}
+ if(id){let i=servicesList.findIndex(s=>s.id==id); servicesList[i]={...servicesList[i],...data};}
+ else servicesList.push({id:Date.now(),...data});
+ closeServiceModal(); renderServices();
+}
+function editService(id){openServiceModal(id)}
+function deleteService(id){if(confirm("Delete this service?")){servicesList=servicesList.filter(s=>s.id!==id); renderServices();}}
+function addExpense(){let d=document.getElementById('expDesc').value, a=parseInt(document.getElementById('expAmt').value||0); if(!d||!a)return; expenses.push({d,a}); updateReports();}
+function updateReports(){
+ let sales=orders.reduce((s,o)=>s+parseInt((o.total||"0").replace(/[^0-9]/g,'')||0),0);
+ let expTotal=expenses.reduce((s,e)=>s+e.a,0);
+ let profit=orders.reduce((s,o)=>s+o.profit,0)-expTotal;
+ document.getElementById('statSales').innerText="KES "+sales.toLocaleString();
+ document.getElementById('statExp').innerText="KES "+expTotal.toLocaleString();
+ document.getElementById('statProfit').innerText="KES "+profit.toLocaleString();
+ document.getElementById('statOrders').innerText=orders.length;
+ document.getElementById('repWeekly').innerText="Orders this week: "+orders.length+" | Sales KES "+sales.toLocaleString();
+ document.getElementById('repMonthly').innerText="Orders this month: "+orders.length+" | Net Profit KES "+profit.toLocaleString();
+ document.getElementById('repExp').innerText="KES "+expTotal.toLocaleString();
+ document.getElementById('repProfit').innerText="KES "+profit.toLocaleString();
+ document.getElementById('expList').innerHTML=expenses.map(e=>`<p>• ${e.d} - KES ${e.a.toLocaleString()}</p>`).join('');
+}
+function saveSettings(){
+ discount=parseInt(document.getElementById('setDiscount').value||0); discountCode=document.getElementById('setCode').value;
+ document.getElementById('heroDiscount').innerText=discount+"% OFF"; document.getElementById('heroCode').innerText=discountCode;
+ pickPoints.forEach((p,i)=>{ let v=document.getElementById('pickPrice'+i); if(v) p.price=parseInt(v.value||0); });
+ paymentMethods.forEach((p,i)=>{ let v=document.getElementById('payDetail'+i); if(v) p.detail=v.value; });
+ renderPickPoints(); renderPayments(); alert("Settings saved! Discount: "+discount+"% Code: "+discountCode);
+}
+renderPickPoints(); renderPayments(); renderServices(); renderProducts(); renderOrders(); updateReports();
+</script>
+</body>
+</html>
